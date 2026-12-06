@@ -10,7 +10,9 @@
 # =====================================================================
 set -e
 DOMAIN="${1:-}"
-SRC="$(cd "$(dirname "$0")/.." && pwd)"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+# file boleh berada dalam satu folder (tanpa subfolder static/deploy) atau tersusun rapi
+if [ -f "$HERE/server.py" ]; then SRC="$HERE"; else SRC="$(cd "$HERE/.." && pwd)"; fi
 APP=/opt/toko-ayam
 
 if [ "$(id -u)" != "0" ]; then echo "Jalankan sebagai root (sudo -i dulu)"; exit 1; fi
@@ -25,7 +27,8 @@ echo "==> 2/6 Menyalin aplikasi ke $APP ..."
 id toko >/dev/null 2>&1 || useradd --system --home-dir "$APP" --shell /usr/sbin/nologin toko
 mkdir -p "$APP/data" "$APP/static" /var/backups/toko-ayam
 cp "$SRC/server.py" "$APP/"
-cp -r "$SRC/static/." "$APP/static/"
+if [ -d "$SRC/static" ]; then cp -r "$SRC/static/." "$APP/static/"
+else for f in index.html shim.js icon.svg manifest.webmanifest; do cp "$SRC/$f" "$APP/static/"; done; fi
 chown -R toko:toko "$APP" /var/backups/toko-ayam
 chmod 700 "$APP/data"
 
@@ -86,7 +89,7 @@ if [ -n "$DOMAIN" ]; then
   WWW=""
   if getent hosts "www.$DOMAIN" >/dev/null; then WWW="-d www.$DOMAIN"; fi
   certbot --nginx -d "$DOMAIN" $WWW --non-interactive --agree-tos --register-unsafely-without-email --redirect \
-    || echo "!! HTTPS gagal. Pastikan domain sudah diarahkan ke IP server ini, tunggu beberapa menit, lalu jalankan ulang perintah ini."
+    || echo "!! HTTPS gagal. Pastikan domain sudah diarahkan ke IP server ini, tunggu beberapa menit, lalu jalankan ulang."
   echo
   echo "SELESAI. Buka:  https://$DOMAIN"
 else
@@ -94,6 +97,6 @@ else
   echo "==> 6/6 HTTPS dilewati (belum ada domain)."
   echo
   echo "SELESAI. Buka:  http://$IP"
-  echo "Setelah domain siap, jalankan:  bash deploy/install.sh namadomain.anda"
+  echo "Setelah domain siap, jalankan lagi perintah ini dengan nama domain di belakangnya."
 fi
 echo "Status aplikasi:  systemctl status toko-ayam"
