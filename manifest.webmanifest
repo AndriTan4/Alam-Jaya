@@ -1,0 +1,9 @@
+{
+  "name": "Toko Ayam Potong",
+  "short_name": "Toko Ayam",
+  "start_url": "/#jual",
+  "display": "standalone",
+  "background_color": "#fbf6ef",
+  "theme_color": "#b8321f",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
