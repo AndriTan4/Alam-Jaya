@@ -8,6 +8,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: kasir toko yang tegas dan cepat, angka besar, tombol besar untuk jari
    IDEA: buku nota & timbangan di meja toko ayam
@@ -37,7 +39,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.4;
   -webkit-tap-highlight-color: transparent;
 }
@@ -323,6 +325,57 @@ tfoot td { font-weight: 750; border-top: 2px solid var(--line); }
 .auth-head { color: #fff; text-align: center; margin-bottom: 18px; font-size: 1.1rem; }
 .auth-head .logo { width: 60px; height: 60px; border-radius: 16px; display: block; margin: 0 auto 10px; }
 body.perlu-login .bottomnav, body.perlu-login .topbar { display: none; }
+.ic-home { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7v9H3z'/%3E%3C/svg%3E"); }
+/* beranda */
+.bh { padding: 4px 2px 10px; } .bh h1 { font-size: 1.6rem; font-weight: 800; margin: 2px 0 0; letter-spacing: -.02em; }
+.b-card { background: var(--ink); color: #fff; border-radius: 20px; padding: 16px 18px; }
+.b-card .l { font-size: .75rem; font-weight: 700; color: #d9cbc0; letter-spacing: .03em; }
+.b-card .big { font-size: clamp(1.7rem, 8vw, 2.1rem); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.b-card .d { font-size: .85rem; color: #d9cbc0; }
+.b-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.b-two div { background: rgba(255,255,255,.09); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; min-width: 0; }
+.b-two span { font-size: .78rem; color: #d9cbc0; } .b-two b { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.b-two .in { color: #8fe3b4; } .b-two .out { color: #ffc98a; }
+.b-act { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.b-btn { display: flex; flex-direction: column; justify-content: space-between; height: 96px; padding: 14px 16px; border-radius: 18px; background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.05rem; }
+.b-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.av { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .9rem; }
+/* jual cepat */
+.jq-head { background: var(--brand); color: #fff; margin: -14px -14px 0; padding: 14px 16px 16px; }
+.jq-head h1 { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.jq-date { display: inline-flex; align-items: center; gap: 6px; border: 0; background: rgba(255,255,255,.18); color: #fff; font: inherit; font-size: .85rem; font-weight: 700; padding: 8px 12px; border-radius: 999px; min-height: 36px; cursor: pointer; }
+.jq-warn { margin-top: 8px; background: #fff1d9; color: #6d4300; border-radius: 8px; padding: 6px 10px; font-size: .82rem; font-weight: 700; }
+.jq-chips { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 2px; scrollbar-width: none; }
+.jq-chip { flex: none; border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: #fff; font: inherit; font-size: .9rem; font-weight: 650; padding: 9px 14px; border-radius: 999px; min-height: 42px; cursor: pointer; white-space: nowrap; }
+.jq-chip.on { background: #fff; color: var(--ink); border-color: #fff; font-weight: 800; }
+.jq-chip.cari { border-style: dashed; }
+.jq-info { justify-content: space-between; padding: 12px 2px 8px; font-size: .8rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+.jq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.jq-tile { text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; min-height: 84px; font: inherit; color: var(--ink); cursor: pointer; }
+.jq-tile .n { font-size: 1rem; font-weight: 800; line-height: 1.2; } .jq-tile .p { font-size: .82rem; color: var(--muted); }
+.jq-tile .q { font-size: .78rem; font-weight: 800; color: var(--brand); }
+.jq-tile.in { border: 2px solid var(--brand); } .jq-tile.act { background: var(--brand-soft); box-shadow: 0 0 0 3px var(--brand-soft); }
+.jq-sheet { position: sticky; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); margin: 14px -14px 0; background: #fff; border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgba(60,30,10,.12); padding: 14px 16px 12px; z-index: 5; }
+.jq-w { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.jq-link { border: 0; background: none; padding: 6px 0; font: inherit; font-size: .85rem; color: var(--brand); cursor: pointer; text-align: left; }
+.jq-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.jq-pad button { border: 0; background: #f3ece3; border-radius: 10px; font: inherit; font-size: 1.3rem; font-weight: 700; height: 46px; color: var(--ink); cursor: pointer; }
+.jq-pad button:active { background: #e8dccd; }
+.jq-foot { gap: 10px; margin-top: 10px; }
+.jq-cara { border: 1.5px solid var(--line); background: #fff; font: inherit; font-weight: 800; font-size: .85rem; border-radius: 10px; padding: 8px 10px; min-height: 44px; cursor: pointer; max-width: 42%; text-align: left; }
+.jq-cara.tunai { color: var(--ok); border-color: var(--ok); } .jq-cara.hutang { color: var(--warn); border-color: var(--warn); }
+.jq-total { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jq-save { min-height: 52px; padding: 0 22px; font-size: 1.05rem; border-radius: 14px; }
+/* halaman customer */
+.cp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.cp-head h1 { margin: 0; font-size: 1.3rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-back { width: 44px; height: 44px; flex: none; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.cp-card { border: 1.5px solid var(--line); }
+.cp-big { font-size: clamp(1.6rem, 7.5vw, 2rem); font-weight: 800; color: var(--brand); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.cp-badge { font-size: .75rem; font-weight: 800; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.cp-badge.warn { background: var(--warn-soft); color: #6d4300; } .cp-badge.bad { background: var(--bad-soft); color: var(--bad); } .cp-badge.ok { background: var(--ok-soft); color: var(--ok); }
+.cp-date { width: 40px; flex: none; display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.cp-date b { font-size: 1.15rem; } .cp-date span { font-size: .68rem; font-weight: 700; color: var(--muted); }
 .tglwarn { margin-top: 6px; background: var(--warn-soft); color: #6d4300; border-radius: 8px; padding: 7px 10px; font-size: .85rem; font-weight: 650; }
 </style>
 </head>
@@ -333,11 +386,11 @@ body.perlu-login .bottomnav, body.perlu-login .topbar { display: none; }
 </header>
 <main id="view"><div class="card empty">Memuat…</div></main>
 <nav class="bottomnav" id="nav">
+  <a href="#beranda" data-r="beranda"><i class="ic ic-home"></i><span>Beranda</span></a>
   <a href="#jual" data-r="jual"><i class="ic ic-jual"></i><span>Jual</span></a>
   <a href="#beli" data-r="beli"><i class="ic ic-beli"></i><span>Beli</span></a>
   <a href="#stok" data-r="stok"><i class="ic ic-stok"></i><span>Stok</span></a>
   <a href="#tagihan" data-r="tagihan"><i class="ic ic-tagihan"></i><span>Tagihan</span></a>
-  <a href="#lunas" data-r="lunas"><i class="ic ic-lunas"></i><span>Lunas</span></a>
   <a href="#laporan" data-r="laporan"><i class="ic ic-laporan"></i><span>Laporan</span></a>
   <a href="#lainnya" data-r="lainnya"><i class="ic ic-lainnya"></i><span>Lainnya</span></a>
 </nav>
@@ -590,11 +643,11 @@ const ROUTES = {};
 let current = null;
 async function render(keepScroll = false) {
   if (!S.booted) return;
-  const h = location.hash.slice(1) || 'jual';
+  const h = location.hash.slice(1) || 'beranda';
   const i = h.indexOf('-');
   const name = i > 0 ? h.slice(0, i) : h, arg = i > 0 ? h.slice(i + 1) : '';
-  const fn = ROUTES[name] || ROUTES.jual;
-  const navKey = ['barang', 'customer', 'pengaturan'].includes(name) ? 'lainnya' : name;
+  const fn = ROUTES[name] || ROUTES.beranda;
+  const navKey = ['barang', 'customer', 'pengaturan'].includes(name) ? 'lainnya' : name === 'jualform' ? 'jual' : name === 'lunas' ? 'tagihan' : name === 'pelanggan' ? 'beranda' : name;
   $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.r === navKey));
   const v = $('#view');
   const y = window.scrollY;
@@ -889,9 +942,9 @@ function notaClick(e) { const r = e.target.closest('[data-nota]'); if (r) { cons
 const noBarang = (title) => `<h1 class="page-title">${title}</h1><div class="card empty">Belum ada jenis barang.<br><br><a class="btn primary" href="#barang">+ Tambah jenis barang dulu</a></div>`;
 
 // ================================================================ PENJUALAN
-ROUTES.jual = async (v, _a, cur) => {
+ROUTES.jualform = async (v, _a, cur) => {
   if (!barangAktif().length) { v.innerHTML = noBarang('Penjualan'); return; }
-  v.innerHTML = `<h1 class="page-title">Penjualan</h1>
+  v.innerHTML = `<div class="row"><a href="#jual" class="btn sm">‹ Jual cepat</a></div><h1 class="page-title" style="margin-top:12px">Penjualan (form lengkap)</h1>
   <form id="fJual" class="card" autocomplete="off">
     ${tglField(today(), 'Tanggal nota')}
     <label>Customer<div class="custbox"></div></label>
@@ -1116,7 +1169,7 @@ ROUTES.tagihan = async (v, arg, cur) => {
   S.X.nota.forEach((n) => { if (n.sisa > 0 && n.cust) { const p = per[n.cust] || (per[n.cust] = { id: n.cust, sisa: 0, n: 0, tertua: n.tanggal }); p.sisa += n.sisa; p.n++; } });
   const list = Object.values(per).sort((a, b) => (tagihHariIni(custById(b.id)) - tagihHariIni(custById(a.id))) || b.sisa - a.sisa);
   const total = list.reduce((a, c) => a + c.sisa, 0);
-  v.innerHTML = `<h1 class="page-title">Tagihan & Hutang</h1>
+  v.innerHTML = `<div class="row"><h1 class="page-title" style="flex:1">Tagihan & Hutang</h1><a href="#lunas" class="btn sm">Lunas ›</a></div>
   <div class="stats"><div class="stat hl wide"><div class="l">Total piutang (belum dibayar customer)</div><div class="v">${rp(total)}</div><div class="d">${list.length} customer</div></div></div>
   <div class="list">${list.map((p) => { const c = custById(p.id) || { nama: '(customer dihapus)' }; return `<a class="li click" href="#tagihan-${esc(p.id)}" style="color:inherit;text-decoration:none"><div class="main"><div class="t">${esc(c.nama)}${pillPeriode(c)}</div><div class="s">${tagihHariIni(c) ? '<span class="pill warn">tagih hari ini</span> ' : ''}${p.n} nota · sejak ${tgl(p.tertua)}</div></div><div class="amt num">${rp(p.sisa)}</div></a>`; }).join('') || '<div class="empty">Tidak ada hutang.</div>'}</div>`;
 };
@@ -1448,6 +1501,8 @@ ROUTES.lainnya = async (v) => {
   await resolveNames([S.me]);
   v.innerHTML = `<h1 class="page-title">Lainnya</h1>
   <div class="list menu">
+    <a class="li click" href="#laporan" style="color:inherit;text-decoration:none"><div class="main"><div class="t">Laporan</div><div class="s">Penjualan, uang masuk, piutang per tanggal</div></div></a>
+    <a class="li click" href="#lunas" style="color:inherit;text-decoration:none"><div class="main"><div class="t">Tagihan lunas</div><div class="s">Cek pembayaran, bukti lunas</div></div></a>
     <a class="li click" href="#barang" style="color:inherit;text-decoration:none"><div class="main"><div class="t">Jenis barang</div><div class="s">Ayam ekor, dada fillet, paha, dll.</div></div></a>
     <a class="li click" href="#customer" style="color:inherit;text-decoration:none"><div class="main"><div class="t">Customer</div><div class="s">Nama, nomor WA, tagihan mingguan/bulanan</div></div></a>
     ${isOwner() ? `<a class="li click" href="#pengaturan" style="color:inherit;text-decoration:none"><div class="main"><div class="t">Pengaturan toko & backup</div><div class="s">Nama toko di nota, menu Beli/Stok on/off, backup data</div></div></a>` : ''}
@@ -1584,7 +1639,7 @@ ROUTES.customer = async (v, _a, cur) => {
     onSubmit($('form', m), async (fd) => { await saveCustomer(c, fd); closeModal(); toast('Tersimpan', 'ok'); });
   };
   $('[data-add]', v).onclick = () => edit(null);
-  $('.cl', v).onclick = (e) => { const r = e.target.closest('[data-id]'); if (r) edit(custById(r.dataset.id)); };
+  $('.cl', v).onclick = (e) => { const r = e.target.closest('[data-id]'); if (r) location.hash = '#pelanggan-' + r.dataset.id; };
   draw();
 };
 
@@ -1636,6 +1691,281 @@ function fiturMati(v, judul, nama, key) {
   const b = $('[data-on]', v);
   if (b) b.onclick = async () => { try { await setFitur(key, true); toast('Menu ' + nama + ' aktif', 'ok'); } catch (e) { toast(e.message, 'err'); } };
 }
+
+// ================================================================ TAMPILAN BARU: Beranda (B), Jual cepat (A), Customer (C)
+// kapan sebuah nota hutang jatuh tempo ditagih, menurut jadwal customer
+function jatuhTempo(n, c) {
+  const p = periodeCust(c);
+  if (p === 'hari') return tglTagih(n.tanggal, hariTagih(c));
+  if (p === 'mingguan') return addDays(awalMinggu(n.tanggal), 7);
+  if (p === 'bulanan') { const d = new Date(n.tanggal.slice(0, 7) + '-01T00:00:00'); d.setMonth(d.getMonth() + 1); return iso(d); }
+  return n.tanggal;
+}
+const inisial = (s) => String(s || '?').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const HARI3 = ['MIN', 'SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'];
+const namaPendek = (s) => { const w = String(s).replace(/\(.*?\)/g, '').trim().split(/\s+/); return w[0] === 'Ayam' && w[1] ? w[1] : w[0]; };
+const ringkasItem = (items) => items.slice(0, 2).map((i) => `${namaPendek(i.nama)} ${fmtKg(i.qty)}`).join(' · ') + (items.length > 2 ? ` · +${items.length - 2}` : '');
+const ICON = {
+  plus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  struk: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
+  back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+};
+
+function daftarTagihHariIni() {
+  const t = today(), per = {};
+  S.X.nota.forEach((n) => {
+    if (n.sisa <= 0 || !n.cust) return;
+    const c = custById(n.cust); if (!c) return;
+    if (jatuhTempo(n, c) > t) return;
+    const p = per[c.id] || (per[c.id] = { c, notas: [], total: 0 });
+    p.notas.push(n); p.total += n.sisa;
+  });
+  const grupIds = new Set();
+  Object.keys(per).forEach((cid) => grupKurang(cid).forEach((g) => g.ids.forEach((id) => grupIds.add(id))));
+  return Object.values(per).map((p) => ({ ...p, kurang: p.notas.some((n) => grupIds.has(n.id)) }))
+    .sort((a, b) => (tagihHariIni(b.c) - tagihHariIni(a.c)) || b.total - a.total);
+}
+
+// ---------------- B · Beranda
+ROUTES.beranda = async (v, _a, cur) => {
+  await resolveNames([S.me]);
+  const draw = () => {
+    const t = today();
+    const nh = S.X.nota.filter((n) => n.tanggal === t && !n.batal);
+    const total = nh.reduce((a, n) => a + n.total, 0);
+    const kgH = nh.reduce((a, n) => a + n.items.reduce((x, i) => x + i.qty, 0), 0);
+    const tunai = nh.filter((n) => n.cara === 'tunai').reduce((a, n) => a + n.total, 0);
+    const bayarH = S.X.bayar.filter((p) => p.tanggal === t).reduce((a, p) => a + p.jumlah, 0);
+    const list = daftarTagihHariIni();
+    const namaSapa = nm(S.me) || (window.tokoServer && window.tokoServer.me().nama) || '';
+    v.innerHTML = `<div class="bh"><span class="muted small" style="font-weight:600">${HARI[hariIni(t)]}, ${tgl(t)}</span><h1>Halo${namaSapa ? ', ' + esc(namaSapa.split(' ')[0]) : ''}</h1></div>
+    <div class="b-card">
+      <div class="l">PENJUALAN HARI INI</div>
+      <div class="big">${rp(total)}</div>
+      <div class="d">${nh.length} nota · ${kg(kgH)}</div>
+      <div class="b-two"><div><span>Uang masuk</span><b class="in">${rp(tunai + bayarH)}</b></div><div><span>Jadi hutang</span><b class="out">${rp(total - tunai)}</b></div></div>
+    </div>
+    <div class="b-act">
+      <a href="#jual" class="b-btn primary">${ICON.plus}<span>Jual baru</span></a>
+      <a href="#tagihan" class="b-btn">${ICON.struk}<span>Terima bayar</span></a>
+    </div>
+    <div class="row" style="margin:20px 2px 8px"><h2 style="margin:0;flex:1">Perlu ditagih hari ini</h2><a href="#tagihan" class="small" style="font-weight:700">Semua tagihan</a></div>
+    <div class="list">${list.map((p) => `<div class="li click" data-c="${esc(p.c.id)}">
+        <div class="av">${esc(inisial(p.c.nama))}</div>
+        <div class="main"><div class="t">${esc(p.c.nama)}</div><div class="s">${esc(periodeCust(p.c) ? teksPeriode(p.c) : 'hutang biasa')} · ${p.notas.length} nota${p.kurang ? ' · <span style="color:var(--bad);font-weight:700">kurang bayar</span>' : ''}</div></div>
+        <div class="amt num">${rp(p.total)}<br><a class="btn wa sm" style="margin-top:4px;min-height:32px;padding:4px 10px" target="_blank" rel="noopener" href="${esc(waLink(p.c.telepon, tagihanText(p.c, p.notas.slice().sort((a, b) => (a.tanggal < b.tanggal ? -1 : 1)), 'Tagihan per ' + tgl(t))))}">Kirim WA</a></div>
+      </div>`).join('') || '<div class="empty">Tidak ada yang perlu ditagih hari ini.</div>'}</div>
+    <div class="btns" style="margin-top:14px"><a href="#laporan" class="btn">Laporan lengkap</a><a href="#lunas" class="btn">Tagihan lunas</a></div>`;
+  };
+  v.onclick = (e) => { if (e.target.closest('a')) return; const r = e.target.closest('[data-c]'); if (r) location.hash = '#pelanggan-' + r.dataset.c; };
+  cur.refresh = draw;
+  draw();
+};
+
+// ---------------- A · Jual cepat
+const JQ = { cust: null, items: [], active: null, tanggal: null, cara: 'tunai', catatan: '' };
+function jqReset() { JQ.cust = null; JQ.items = []; JQ.active = null; JQ.cara = 'tunai'; JQ.catatan = ''; }
+const jqItem = (bid) => JQ.items.find((i) => i.b === bid);
+function favoritCust() {
+  const from = addDays(today(), -60), cnt = {};
+  S.X.nota.forEach((n) => { if (n.cust && n.tanggal >= from && !n.batal) cnt[n.cust] = (cnt[n.cust] || 0) + 1; });
+  return S.customer.filter((c) => c.aktif !== false).sort((a, b) => (cnt[b.id] || 0) - (cnt[a.id] || 0) || a.nama.localeCompare(b.nama)).slice(0, 5);
+}
+function hargaSaran(bid) {
+  const s = saranHarga(JQ.cust && JQ.cust.id)[bid] || {};
+  return (JQ.cust && s.customer && s.customer.harga) || (s.jual_terakhir && s.jual_terakhir.harga) || 0;
+}
+function jqPilihCust(c) {
+  JQ.cust = c ? { id: c.id, nama: c.nama } : null;
+  JQ.cara = c && periodeCust(c) ? 'hutang' : 'tunai';
+  // perbarui harga barang yang belum diubah manual
+  JQ.items.forEach((i) => { if (!i.manual) i.harga = hargaSaran(i.b) || i.harga; });
+}
+ROUTES.jual = async (v, _a, cur) => {
+  if (!barangAktif().length) { v.innerHTML = noBarang('Penjualan'); return; }
+  if (!JQ.tanggal) JQ.tanggal = today();
+  const keyFmt = (q) => (q === '' ? '0' : q);
+  const qtyNum = (i) => parseKg(i.qty);
+  function draw() {
+    const favs = favoritCust();
+    const chips = [];
+    if (JQ.cust && !favs.some((f) => f.id === JQ.cust.id)) chips.push(JQ.cust);
+    chips.push(...favs);
+    const sar = saranHarga(JQ.cust && JQ.cust.id);
+    const active = JQ.active ? jqItem(JQ.active) : null;
+    const total = JQ.items.reduce((a, i) => a + Math.round(qtyNum(i) * i.harga), 0);
+    const nIsi = JQ.items.filter((i) => qtyNum(i) > 0).length;
+    const c = JQ.cust ? custById(JQ.cust.id) : null;
+    const ket = JQ.cara === 'hutang' ? 'Hutang' : 'Lunas';
+    v.innerHTML = `<div class="jq-head">
+      <div class="row"><h1 style="flex:1">Jual cepat</h1><button class="jq-date" data-date>${ICON.cal}<span>${JQ.tanggal === today() ? 'Hari ini' : esc(HARI[hariIni(JQ.tanggal)].slice(0, 3) + ', ' + tglPendekBln(JQ.tanggal))}</span></button></div>
+      ${JQ.tanggal !== today() ? `<div class="jq-warn">Nota untuk ${esc(HARI[hariIni(JQ.tanggal)] + ', ' + tgl(JQ.tanggal))}</div>` : ''}
+      <div class="jq-chips">
+        <button class="jq-chip ${!JQ.cust ? 'on' : ''}" data-cust="">Umum</button>
+        ${chips.map((x) => `<button class="jq-chip ${JQ.cust && JQ.cust.id === x.id ? 'on' : ''}" data-cust="${esc(x.id)}">${esc(x.nama)}</button>`).join('')}
+        <button class="jq-chip cari" data-cari>Cari / baru…</button>
+      </div>
+    </div>
+    <div class="row jq-info"><span>Ketuk barang, lalu isi berat</span><span>${JQ.cust ? 'harga terakhir ke ' + esc(JQ.cust.nama) : 'harga jual terakhir'}</span></div>
+    <div class="jq-grid">${barangAktif().map((b) => {
+      const it = jqItem(b.id), q = it ? qtyNum(it) : 0, h = it ? it.harga : hargaSaran(b.id);
+      const s = sar[b.id] || {};
+      return `<button class="jq-tile ${it ? 'in' : ''} ${JQ.active === b.id ? 'act' : ''}" data-b="${esc(b.id)}">
+        <span class="n">${esc(b.nama)}</span>
+        <span class="p">${h ? rp(h) + '/kg' : 'isi harga'}${JQ.cust && s.customer && !it ? '' : ''}</span>
+        ${it ? `<span class="q">${q > 0 ? '✓ ' + kg(q) + ' · ' + rp(Math.round(q * it.harga)) : 'isi berat…'}</span>` : ''}
+      </button>`;
+    }).join('')}</div>
+    <div class="small muted" style="margin:10px 4px 0"><a href="#jualform">Pakai form lengkap</a></div>
+    <div class="jq-sheet">
+      ${active ? `<div class="row"><b style="flex:1">${esc(active.nama)} · berat</b><span class="jq-w">${esc(keyFmt(active.qty))} kg</span></div>
+      <div class="row small" style="margin:2px 0 8px"><button class="jq-link" data-harga>Harga/kg <b>${active.harga ? rp(active.harga) : 'belum diisi'}</b> · ubah</button><span class="spacer"></span><span class="muted">Subtotal <b style="color:var(--ink)">${rp(Math.round(qtyNum(active) * active.harga))}</b></span></div>
+      <div class="jq-pad">${['1', '2', '3', '⌫', '4', '5', '6', ',', '7', '8', '9', '0'].map((k) => `<button data-k="${k}" ${k === '⌫' ? 'aria-label="Hapus angka"' : ''}>${k}</button>`).join('')}</div>
+      <div class="row" style="margin-top:6px"><button class="jq-link" data-hapus>Hapus ${esc(active.nama)} dari nota</button><span class="spacer"></span><button class="jq-link" data-catatan>${JQ.catatan ? 'Catatan ✓' : '+ Catatan'}</button></div>`
+      : `<div class="muted small" style="text-align:center;padding:6px 0 10px">${JQ.items.length ? 'Ketuk barang untuk mengubah beratnya' : 'Ketuk barang di atas untuk mulai'}</div>`}
+      <div class="row jq-foot">
+        <button class="jq-cara ${JQ.cara}" data-cara aria-label="Ganti Lunas atau Hutang">${esc(ket)} <span style="font-weight:600;opacity:.7">⇄</span></button>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end"><span class="small muted">${nIsi} barang</span><b class="jq-total">${rp(total)}</b></div>
+        <button class="btn primary jq-save" data-simpan ${nIsi ? '' : 'disabled'}>Simpan</button>
+      </div>
+    </div>`;
+  }
+  function tekan(k) {
+    const it = JQ.active && jqItem(JQ.active); if (!it) return;
+    let q = it.qty;
+    if (k === '⌫') q = q.slice(0, -1);
+    else if (k === ',') { if (!q.includes(',')) q = (q || '0') + ','; }
+    else { if (q.includes(',') && q.split(',')[1].length >= 3) return; if (q.length >= 7) return; q = q === '0' ? k : q + k; }
+    it.qty = q; draw();
+  }
+  async function simpan() {
+    const items = JQ.items.filter((i) => parseKg(i.qty) > 0).map((i) => { const q = Math.round(parseKg(i.qty) * 1000) / 1000; return { b: i.b, nama: i.nama, qty: q, harga: i.harga, sub: Math.round(q * i.harga) }; });
+    if (!items.length) return toast('Isi berat minimal 1 barang', 'err');
+    const tanpaHarga = items.find((i) => !i.harga);
+    if (tanpaHarga) { JQ.active = tanpaHarga.b; draw(); return toast(`Isi harga ${tanpaHarga.nama} dulu`, 'err'); }
+    if (JQ.cara === 'hutang' && !JQ.cust) return toast('Untuk hutang, pilih customer dulu', 'err');
+    const d = JQ.tanggal || today(), cara = JQ.cara, total = items.reduce((a, i) => a + i.sub, 0);
+    const btn = $('[data-simpan]', v); if (btn) btn.disabled = true;
+    try {
+      const nota = await mutateDay(d, (h) => {
+        const no = 'J' + d.replace(/-/g, '').slice(2) + '-' + pad(h.jual.length + 1, 3);
+        const n = { id: newId(), no, jam: jam(), dicatat: nowStamp(), cust: JQ.cust ? JQ.cust.id : null, nama: JQ.cust ? JQ.cust.nama : 'Umum', cara, items, total, catatan: JQ.catatan.slice(0, 200), oleh: S.me, batal: false };
+        h.jual.push(n); return n;
+      });
+      toast('Penjualan tersimpan', 'ok');
+      jqReset(); recompute(); draw();
+      showNota(notaById(nota.id) || { ...nota, tanggal: d, dibayar: cara === 'tunai' ? total : 0, sisa: cara === 'tunai' ? 0 : total });
+    } catch (e) { toast(dbErr(e), 'err'); if (btn) btn.disabled = false; }
+  }
+  v.onclick = async (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.k) return tekan(t.dataset.k);
+    if (t.dataset.b) {
+      const b = S.barang.find((x) => x.id === t.dataset.b); if (!b) return;
+      if (!jqItem(b.id)) JQ.items.push({ b: b.id, nama: b.nama, qty: '', harga: hargaSaran(b.id), manual: false });
+      JQ.active = b.id; draw();
+      const sh = $('.jq-sheet', v); if (sh && sh.getBoundingClientRect().top > window.innerHeight) sh.scrollIntoView({ block: 'end' });
+      return;
+    }
+    if (t.hasAttribute('data-cust')) { jqPilihCust(t.dataset.cust ? custById(t.dataset.cust) : null); return draw(); }
+    if (t.hasAttribute('data-cari')) {
+      const m = openModal('Pilih customer', '<div class="custbox"></div><p class="small muted">Ketik nama. Kalau belum ada, pilih "+ Tambah customer baru".</p>');
+      CustomerPicker($('.custbox', m), (c) => { if (c) { jqPilihCust(c); closeModal(); draw(); } });
+      setTimeout(() => { const i = $('.cin', m); if (i) i.focus(); }, 50);
+      return;
+    }
+    if (t.hasAttribute('data-cara')) { JQ.cara = JQ.cara === 'tunai' ? 'hutang' : 'tunai'; if (JQ.cara === 'hutang' && !JQ.cust) toast('Pilih customer untuk hutang', 'err'); return draw(); }
+    if (t.hasAttribute('data-hapus')) { JQ.items = JQ.items.filter((i) => i.b !== JQ.active); JQ.active = null; return draw(); }
+    if (t.hasAttribute('data-simpan')) return simpan();
+    if (t.hasAttribute('data-date')) {
+      const m = openModal('Tanggal nota', `<form>${tglField(JQ.tanggal, 'Tanggal nota')}<button class="btn primary big" type="submit">Pakai tanggal ini</button></form>`);
+      $('.tglbtn', m).click();
+      onSubmit($('form', m), async (fd) => { JQ.tanggal = fd.get('tanggal') || today(); closeModal(); draw(); });
+      return;
+    }
+    if (t.hasAttribute('data-catatan')) {
+      const m = openModal('Catatan nota', `<form><label>Catatan<input name="c" value="${esc(JQ.catatan)}" maxlength="200" placeholder="mis. potong 8, tanpa kepala"></label><button class="btn primary big" type="submit">Simpan catatan</button></form>`);
+      $('input', m).focus();
+      onSubmit($('form', m), async (fd) => { JQ.catatan = String(fd.get('c') || '').trim(); closeModal(); draw(); });
+      return;
+    }
+    if (t.hasAttribute('data-harga')) {
+      const it = jqItem(JQ.active); if (!it) return;
+      const s = saranHarga(JQ.cust && JQ.cust.id)[it.b] || {};
+      const opsi = [];
+      if (s.customer) opsi.push([s.customer.harga, 'Terakhir ke ' + JQ.cust.nama]);
+      if (s.jual_terakhir) opsi.push([s.jual_terakhir.harga, 'Jual terakhir']);
+      const modal = (s.beli_terakhir && s.beli_terakhir.harga) || s.beli_rata;
+      const m = openModal('Harga ' + it.nama, `<form><label>Harga per kg (Rp)<input name="h" inputmode="numeric" value="${fmtRpInput(it.harga)}" required></label>
+        ${opsi.length ? `<div class="chips">${opsi.map(([h, l]) => `<button type="button" class="chip" data-h="${h}">${esc(l)}: ${rp(h)}</button>`).join('')}</div>` : ''}
+        ${modal && beliOn() ? `<p class="small muted">Harga beli terakhir ${rp(modal)}/kg</p>` : ''}
+        <button class="btn primary big" type="submit">Pakai harga ini</button></form>`);
+      const inp = $('[name=h]', m); rpInput(inp); inp.focus(); inp.select();
+      m.addEventListener('click', (ev) => { const c2 = ev.target.closest('[data-h]'); if (c2) inp.value = fmtRpInput(+c2.dataset.h); });
+      onSubmit($('form', m), async (fd) => { const h = parseRp(fd.get('h')); if (h <= 0) throw new Error('Isi harga'); it.harga = h; it.manual = true; closeModal(); draw(); });
+    }
+  };
+  cur.refresh = draw;
+  draw();
+};
+// ketik angka dari keyboard laptop di Jual cepat
+document.addEventListener('keydown', (e) => {
+  if (!current || current.name !== 'jual' || !$('#modal').hidden) return;
+  if (e.target.closest && e.target.closest('input,textarea,select')) return;
+  const map = { Backspace: '⌫', ',': ',', '.': ',' };
+  const k = /^[0-9]$/.test(e.key) ? e.key : map[e.key];
+  if (k) { const b = $(`#view [data-k="${k}"]`); if (b) { e.preventDefault(); b.click(); } }
+  else if (e.key === 'Enter') { const b = $('#view [data-simpan]'); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+});
+
+// ---------------- C · Halaman customer
+ROUTES.pelanggan = async (v, cid, cur) => {
+  const draw = () => {
+    const c = custById(cid);
+    if (!c) { v.innerHTML = '<div class="card empty">Customer tidak ditemukan. <a href="#beranda">Kembali</a></div>'; return; }
+    const semua = S.X.nota.filter((n) => n.cust === c.id).slice().reverse();
+    const belum = semua.filter((n) => n.sisa > 0).reverse();
+    const sisa = belum.reduce((a, n) => a + n.sisa, 0);
+    const t = today();
+    const due = belum.map((n) => jatuhTempo(n, c)).sort()[0];
+    const badge = !belum.length ? '<span class="cp-badge ok">lunas semua</span>' : due < t ? '<span class="cp-badge bad">lewat tempo</span>' : due === t ? '<span class="cp-badge warn">tagih hari ini</span>' : `<span class="cp-badge warn">tagih ${esc(HARI[hariIni(due)])}, ${esc(tglPendekBln(due))}</span>`;
+    const last = semua.find((n) => !n.batal);
+    v.innerHTML = `<div class="cp-head"><a href="#beranda" class="cp-back" aria-label="Kembali">${ICON.back}</a>
+      <div style="flex:1;min-width:0"><h1>${esc(c.nama)}</h1><div class="small muted">${esc(periodeCust(c) ? 'Tagih ' + teksPeriode(c) : 'Tanpa jadwal tagih')}${c.telepon ? ' · ' + esc(c.telepon) : ''}</div></div>
+      <button class="btn sm" data-ubah>Ubah</button></div>
+    <div class="card cp-card">
+      <div class="row" style="align-items:flex-end"><div style="flex:1"><div class="small muted" style="font-weight:700">BELUM DIBAYAR</div><div class="cp-big">${rp(sisa)}</div></div>${badge}</div>
+      ${belum.length ? `<div class="grid2" style="margin-top:12px"><a class="btn wa" target="_blank" rel="noopener" href="${esc(waLink(c.telepon, tagihanText(c, belum, 'Semua nota belum lunas')))}">Kirim tagihan</a><button class="btn" style="color:var(--ok);border-color:var(--ok)" data-bayar>Terima bayar</button></div>
+      <div style="margin-top:8px;text-align:right"><a class="small" href="#tagihan-${esc(c.id)}" style="font-weight:700">Detail tagihan per periode ›</a></div>` : ''}
+    </div>
+    <button class="btn primary big" data-baru style="display:flex;gap:8px">${ICON.plus}<span>Nota baru untuk ${esc(c.nama)}</span></button>
+    ${last ? '<p class="small muted" style="margin:6px 2px 0">Barang &amp; harga langsung terisi seperti pesanan terakhir</p>' : ''}
+    <div class="row" style="margin:20px 2px 8px"><h2 style="margin:0;flex:1">Riwayat nota</h2><span class="small muted">${semua.length} nota</span></div>
+    <div class="list">${semua.slice(0, 40).map((n) => `<div class="li click ${n.batal ? 'batal' : ''}" data-nota="${esc(n.id)}">
+        <div class="cp-date"><b>${+n.tanggal.slice(8)}</b><span>${HARI3[hariIni(n.tanggal)]}</span></div>
+        <div class="main"><div class="t">${esc(ringkasItem(n.items))}</div><div class="s">${esc(n.no)} · ${esc(tglPendekBln(n.tanggal))}</div></div>
+        <div class="amt num">${rp(n.total)}<small style="color:${n.batal ? 'var(--bad)' : n.sisa > 0 ? 'var(--warn)' : 'var(--ok)'};font-weight:700">${n.batal ? 'batal' : n.sisa > 0 ? (n.dibayar ? 'sisa ' + rp(n.sisa) : 'hutang') : 'lunas'}</small></div>
+      </div>`).join('') || '<div class="empty">Belum ada nota.</div>'}</div>`;
+    v.onclick = (e) => {
+      if (e.target.closest('[data-ubah]')) {
+        const m = openModal('Ubah customer', customerForm(c));
+        onSubmit($('form', m), async (fd) => { await saveCustomer(c, fd); closeModal(); toast('Tersimpan', 'ok'); });
+        return;
+      }
+      if (e.target.closest('[data-bayar]')) return payModal(c, belum);
+      if (e.target.closest('[data-baru]')) {
+        jqReset(); JQ.tanggal = today(); jqPilihCust(c);
+        if (last) { last.items.forEach((i) => { const b = S.barang.find((x) => x.id === i.b && x.aktif !== false); if (b && !jqItem(b.id)) JQ.items.push({ b: b.id, nama: b.nama, qty: '', harga: hargaSaran(b.id) || i.harga, manual: false }); }); JQ.active = JQ.items[0] ? JQ.items[0].b : null; }
+        location.hash = '#jual';
+        return;
+      }
+      notaClick(e);
+    };
+  };
+  cur.refresh = draw;
+  draw();
+};
 
 // ================================================================ mulai
 function setStatus(html) { $('#view').innerHTML = `<div class="card empty">${html}</div>`; }
